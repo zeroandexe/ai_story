@@ -36,8 +36,8 @@ exploration_mode: <inactive | active | converged>
 | P5b | 线索追踪 | <...> | `04b-threads.md` | 可选 |
 | P5c | 偏好学习 | <...> | `92-preferences.md` | 可选 |
 | P6 | 正文写作 | <...> | `chapters/` | 当前写到第 X 章 |
-| P7 | 章节审核 | <...> | `reviews/` | 可选 |
-| P8 | 设计审核 | <...> | `05-review.md` | 可选 |
+| P7 | 设计审核 | <...> | `05-review.md` | 可选，建议在写作前完成 |
+| P8 | 章节审核 | <...> | `reviews/` | 可选，写作过程中按需执行 |
 | P9 | 全书审读 | <...> | `06-complete-review.md` | |
 | P9b | 素材整理 | <...> | `99-materials.md` | 可选 |
 | P10 | 项目完结 | <...> | - | |

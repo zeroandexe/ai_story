@@ -44,7 +44,7 @@ description: >
 | **角色迭代** | 写作/审核中发现角色需要调整 | 反馈描述 + 相关章节原文 + 当前 `02-characters.md` | 更新后的 `02-characters.md` |
 | **角色诊断** | 用户说"看看我的角色有什么问题" | 当前 `02-characters.md` + 可选正文样本 | 诊断报告（对话输出，可选保存） |
 | **关系网设计** | 角色群像已创建，需要梳理关系 | 所有角色档案 | 关系网描述/图表 |
-| **声音设计** | 用户主动要求/诊断发现辨识度不足 | 角色档案 + 可选正文样本 | 角色的声音指纹（写入档案） |
+| **声音设计** | 用户主动要求/诊断发现辨识度不足 | 角色档案 + 可选正文样本 | 角色的声音指纹（写入 `02-characters.md` 角色档案） |
 
 ## 与 novel-design 的衔接
 
@@ -63,6 +63,16 @@ novel-design (设计会话)              novel-character (角色会话)
 - `novel-design` 的阶段 2（角色设计）可由 `novel-character` 代为执行。
 - `novel-design` 的修复模式处理角色问题时，可调用 `novel-character` 的诊断和迭代功能。
 - `novel-character` 更新 `02-characters.md` 后，`novel-design` 继续后续阶段时以最新档案为准。
+
+## 与 novel-write 的角色声音配置分工
+
+| 维度 | `novel-character` 职责 | `novel-write` 职责 |
+|------|----------------------|-------------------|
+| **角色声音指纹** | 为特定角色设计独特的说话风格（节奏、词汇、句式、口癖），写入 `02-characters.md` | 不覆盖角色档案中的声音指纹；在写作时按指纹还原角色对话 |
+| **通用对话偏好** | 不涉及 | 在 `references/iteration-configs/dialogue.md` 中记录用户对对话的通用偏好（如"偏好短句""不喜欢书面语口说化"） |
+| **角色一致性** | 诊断时发现角色声音偏离档案 → 更新档案 | 写作时发现角色声音需要调整 → 遵循档案；若档案不合理，在章节底部添加 `<!-- novel-character-note -->` 建议迭代 |
+
+> **原则**：`novel-character` 管**角色个体**的声音设计，`novel-write` 管**通用对话规则**和**按设计执行**。
 
 ## 与 novel-write / novel-chapter-review 的衔接
 

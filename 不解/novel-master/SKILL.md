@@ -52,22 +52,22 @@ project-status.md    # 项目全局状态看板（本 skill 维护）
 
 ## 项目阶段定义
 
-| 阶段代号 | 阶段名称 | 对应 skill | 标志性产出文件 | 完成标准 |
-|----------|----------|------------|----------------|----------|
-| P0 | 项目初始化 | novel-master | `project-status.md` | 状态文件已创建 |
-| P1 | 故事构思 | novel-concept | `00-concept-report.md` | 用户确认了故事方向 |
-| P2 | 框架设计 | novel-design | `00-meta.md` + `01-world.md` | 世界观和元数据已确定 |
-| P3 | 角色设计 | novel-character / novel-design | `02-characters.md` | 核心角色档案已确认 |
-| P4 | 情节设计 | novel-design | `03-events.md` | 重点事件链和场景预演已确认 |
-| P5 | 章节规划 | novel-design | `04-outline.md` + `05-index.md` | 章节细纲已完成 |
-| P5b | 线索追踪 | novel-design | `04b-threads.md` | 线索和伏笔已规划（可选） |
-| P5c | 偏好学习 | novel-write | `92-preferences.md` | 用户写作偏好已记录（可选） |
-| P6 | 正文写作 | novel-write | `chapters/ch-XXX.md` | 至少一章正文完成 |
-| P7 | 章节审核 | novel-chapter-review | `reviews/ch-XXX-review.md` | 关键章节已审核（可选） |
-| P8 | 设计审核 | novel-review | `05-review.md` | 设计文件已审核（可选） |
-| P9 | 全书审读 | novel-complete-review | `06-complete-review.md` | 全书/分卷已审读 |
-| P9b | 素材整理 | 用户主导 | `99-materials.md` | 素材库已建立（可选） |
-| P10 | 项目完结 | novel-master | `project-status.md` 更新 | 用户确认完结 |
+| 阶段代号 | 阶段名称 | 对应 skill | 标志性产出文件 | 完成标准 | 建议时机 |
+|----------|----------|------------|----------------|----------|----------|
+| P0 | 项目初始化 | novel-master | `project-status.md` | 状态文件已创建 | 项目开始时 |
+| P1 | 故事构思 | novel-concept | `00-concept-report.md` | 用户确认了故事方向 | 动笔前 |
+| P2 | 框架设计 | novel-design | `00-meta.md` + `01-world.md` | 世界观和元数据已确定 | 动笔前 |
+| P3 | 角色设计 | novel-character / novel-design | `02-characters.md` | 核心角色档案已确认 | 动笔前 |
+| P4 | 情节设计 | novel-design | `03-events.md` | 重点事件链和场景预演已确认 | 动笔前 |
+| P5 | 章节规划 | novel-design | `04-outline.md` + `05-index.md` | 章节细纲已完成 | 动笔前 |
+| P5b | 线索追踪 | novel-design | `04b-threads.md` | 线索和伏笔已规划（可选） | 动笔前 |
+| P5c | 偏好学习 | novel-write | `92-preferences.md` | 用户写作偏好已记录（可选） | 写作过程中 |
+| P6 | 正文写作 | novel-write | `chapters/ch-XXX.md` | 至少一章正文完成 | 设计完成后 |
+| P7 | 设计审核 | novel-review | `05-review.md` | 设计文件已审核（可选） | **P6 之前或同步** |
+| P8 | 章节审核 | novel-chapter-review | `reviews/ch-XXX-review.md` | 关键章节已审核（可选） | P6 过程中 |
+| P9 | 全书审读 | novel-complete-review | `06-complete-review.md` | 全书/分卷已审读 | 完稿或分卷完成时 |
+| P9b | 素材整理 | 用户主导 | `99-materials.md` | 素材库已建立（可选） | 任意时段 |
+| P10 | 项目完结 | novel-master | `project-status.md` 更新 | 用户确认完结 | 全部完成后 |
 
 > **注意**：阶段不是严格的线性流程。用户可在任意阶段间跳转（如从 P6 跳回 P4 修改大纲），`novel-master` 负责更新状态映射。
 
@@ -126,6 +126,7 @@ project-status.md    # 项目全局状态看板（本 skill 维护）
 |-------------|----------|------|
 | "帮我构思故事" / "不知道写什么" / "想个创意" | **novel-concept** | 故事构思阶段 |
 | "设计世界观" / "设定背景" / "写设定" | **novel-design** P2/P1 | 框架/世界观设计 |
+| "重新设计世界观" / "按新元数据生成设定" | **novel-design** 阶段 1 重新生成 | 元数据变更后的世界观完全重写；`novel-design` 会先读取 `00-meta.md`，再按其中的约束重写 `01-world.md` |
 | "设计角色" / "人物设定" / "主角性格" | **novel-character** | 角色设计（可嵌入 novel-design P3）|
 | "写大纲" / "分章节" / "情节安排" | **novel-design** P4/P5 | 情节/章节规划 |
 | "写第 X 章" / "继续写" / "生成正文" | **novel-write** | 正文写作 |
@@ -174,8 +175,9 @@ project-status.md    # 项目全局状态看板（本 skill 维护）
    - 更新 `project-status.md`，标记探索阶段已收敛
 
 **与 novel-write 的协作**：
-- `novel-write` 在探索模式下逐章进行轻量级的反向提取（对话中展示草案，用户确认后增量更新设计文件）
-- `novel-master` 在探索收敛时进行**系统性的全局整理**（扫描全部探索章节，生成完整、一致的设计文件）
+- `novel-write` 在探索模式下逐章进行轻量级的反向提取，在对话中展示临时草案，**不直接写入正式设计文件**
+- `novel-write` 可将用户确认的临时设定追加到 `00-idea.md`，作为素材积累
+- `novel-master` 在探索收敛时进行**系统性的全局整理**（扫描全部探索章节和 `00-idea.md`，生成完整、一致的正式设计文件）
 - 两者互补：novel-write 负责「写一章、提取一点」，novel-master 负责「积累够了、统一整理」
 
 ## 探索收敛机制

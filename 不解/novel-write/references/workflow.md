@@ -26,6 +26,8 @@
    - `00-meta.md`：提取风格基调、叙事视角、特殊约束、`narrative_precision`、`word_count_tolerance`（字数浮动范围）、`bridge_read_length`（衔接读取字数）
    - `04-outline.md`：提取目标章节的细纲（场景、角色、目标、冲突、钩子）
    - `05-index.md`：目标章节的索引条目（了解已有状态、开放线索）
+2. **读取所有指纹**（若目标章节 > 001）：
+   - 读取`fingerprints/ch-{XXX-1}.fp`
 2. **读取衔接上下文**（若目标章节 > 001）：
    - 读取 `chapters/ch-{XXX-1}.md` 的最后 N 字
    - N 的取值顺序：`92-preferences.md` → `00-meta.md` → 默认值 500

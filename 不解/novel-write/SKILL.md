@@ -57,6 +57,11 @@ chapters/
   ch-001.md             # 章节正文
   ch-002.md
   ...
+fingerprints/
+  ch-001.fp             # 章节正文的指纹
+  ch-002.fp
+  ...
+
 
 references/iteration-configs/   # 迭代类型配置（用户维护）
   dialogue.md            # 对话偏好

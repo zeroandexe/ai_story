@@ -9,7 +9,7 @@ description: >
   (4) 评估开头与结尾的呼应、情感曲线的整体走向，
   (5) 从读者角度评估全书阅读体验和满意度，
   (6) 修复后的复验与验证，确认全书级问题是否已解决。
-  纯只读不修改，输出结构化问题清单供 novel-design / novel-write 修复使用。
+  纯只读不修改，输出结构化问题清单供 novel-design / novel-chapter-write 修复使用。
 ---
 
 # 全书审读 (Complete Review)
@@ -18,7 +18,7 @@ description: >
 
 ## 核心原则
 
-1. **只读不修改**：绝不写入或修改 `00-04.md` 和 `chapters/`。只生成 `06-complete-review.md` 记录问题。
+1. **只读不修改**：绝不写入或修改 `00-04.md` 和 `chapters-story/`。只生成 `06-complete-review.md` 记录问题。
 2. **宏观视角**：关注单章审核无法发现的跨章节、跨弧线问题。
 3. **读者体验优先**：以"读完最后一章是否满足"为核心评判标准。
 4. **先确认理解，再提出问题**：读取设计文件和章节后，必须先生成「审读对象概览摘要」请用户确认。**严禁在理解未确认的情况下直接提问或指出问题。**
@@ -61,9 +61,9 @@ description: >
 ## 协作关系
 
 ```
-novel-complete-review  (审读会话)       novel-design / novel-write  (修复会话)
+novel-complete-review  (审读会话)       novel-design / novel-chapter-write  (修复会话)
         │                                           │
-        ├── 读取 00-04.md + chapters/ ─────────────┤
+        ├── 读取 00-04.md + chapters-story/ ─────────────┤
         ├── 发现 问题 CR001 ──→ 06-complete-review.md ──→ 读取 06-complete-review.md
         ├── 讨论 记录结论                           │     ├── 修复 CR001
         └── 输出 06-complete-review.md              │     └── 更新相关文件
@@ -96,7 +96,7 @@ novel-complete-review  (审读会话)       novel-design / novel-write  (修复�
    - 建议方案（1-3 个可选方向）
    - 询问用户决策
 7. **记录结论**：将用户决策写入 `06-complete-review.md`。
-8. **输出摘要**：总结本次审读发现的问题数量和分布，明确提示用户使用 `novel-design` 或 `novel-write` 进行修复。
+8. **输出摘要**：总结本次审读发现的问题数量和分布，明确提示用户使用 `novel-design` 或 `novel-chapter-write` 进行修复。
 
 ### 迭代审读（复验 / 再次审读）
 

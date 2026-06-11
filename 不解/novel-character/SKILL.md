@@ -34,7 +34,7 @@ description: >
 **规则**：
 - `02-characters.md` 包含当前生效的设定，每次更新直接覆盖主体内容，但在文件底部的「修订历史」中追加变更记录。
 - 可选：在文件底部保留极简的「最近更新」备注（1-2 行），用于提醒其他 skill 角色刚调整过。
-- 角色状态快照表由 `novel-write` 在写作阶段更新，`novel-character` 在迭代时读取参考。
+- 角色状态快照表由 `novel-chapter-write` 在写作阶段更新，`novel-character` 在迭代时读取参考。
 
 ## 功能模块
 
@@ -64,20 +64,20 @@ novel-design (设计会话)              novel-character (角色会话)
 - `novel-design` 的修复模式处理角色问题时，可调用 `novel-character` 的诊断和迭代功能。
 - `novel-character` 更新 `02-characters.md` 后，`novel-design` 继续后续阶段时以最新档案为准。
 
-## 与 novel-write 的角色声音配置分工
+## 与 novel-chapter-write 的角色声音配置分工
 
-| 维度 | `novel-character` 职责 | `novel-write` 职责 |
+| 维度 | `novel-character` 职责 | `novel-chapter-write` 职责 |
 |------|----------------------|-------------------|
 | **角色声音指纹** | 为特定角色设计独特的说话风格（节奏、词汇、句式、口癖），写入 `02-characters.md` | 不覆盖角色档案中的声音指纹；在写作时按指纹还原角色对话 |
 | **通用对话偏好** | 不涉及 | 在 `references/iteration-configs/dialogue.md` 中记录用户对对话的通用偏好（如"偏好短句""不喜欢书面语口说化"） |
 | **角色一致性** | 诊断时发现角色声音偏离档案 → 更新档案 | 写作时发现角色声音需要调整 → 遵循档案；若档案不合理，在章节底部添加 `<!-- novel-character-note -->` 建议迭代 |
 
-> **原则**：`novel-character` 管**角色个体**的声音设计，`novel-write` 管**通用对话规则**和**按设计执行**。
+> **原则**：`novel-character` 管**角色个体**的声音设计，`novel-chapter-write` 管**通用对话规则**和**按设计执行**。
 
-## 与 novel-write / novel-chapter-review 的衔接
+## 与 novel-chapter-write / novel-chapter-write-review 的衔接
 
 ```
-novel-write (写作中)                   novel-character (迭代)
+novel-chapter-write (写作中)                   novel-character (迭代)
      │                                      │
      ├── 发现角色新特征───────────────────→ ├── 进入迭代模式
      │   （章节底部标记）                    │   读取当前档案 + 反馈
@@ -85,7 +85,7 @@ novel-write (写作中)                   novel-character (迭代)
      │ ←────────────────────────────────── └── 后续章节以新设定为准
      │                                      │
 
-novel-chapter-review (审核中)           novel-character (迭代)
+novel-chapter-write-review (审核中)           novel-character (迭代)
      │                                      │
      ├── 发现角色潜力/OOC────────────────→ ├── 进入迭代/诊断模式
      │   （建议用户启动）                    │
@@ -96,7 +96,7 @@ novel-chapter-review (审核中)           novel-character (迭代)
 
 ### 1. 写作中自发迭代（被动触发）
 
-`novel-write` 在生成章节时，若发现角色的实际表现与 `02-characters.md` 不一致，按以下规则处理：
+`novel-chapter-write` 在生成章节时，若发现角色的实际表现与 `02-characters.md` 不一致，按以下规则处理：
 
 - **如果发现的表现更合理、更有层次** → 在章节文件底部添加 markdown 注释：
   ```markdown
@@ -109,7 +109,7 @@ novel-chapter-review (审核中)           novel-character (迭代)
 
 ### 2. 审核后建议迭代（主动触发）
 
-`novel-chapter-review` 或 `novel-complete-review` 发现角色问题后：
+`novel-chapter-write-review` 或 `novel-complete-review` 发现角色问题后：
 - 致命/警告级别的问题 → 建议用户启动 `novel-character` 修复
 - 发现角色潜力（新维度未在档案中记录） → 建议用户启动 `novel-character` 补充
 

@@ -3,10 +3,10 @@
 ## 文件位置
 
 ```
-fingerprints/ch-XXX.fp
+chapters-fingerprints/ch-XXX.fp
 ```
 
-对应章节 `chapters/ch-XXX.md`。
+对应章节 `chapters-story/ch-XXX.md`。
 
 ## 文件格式
 

@@ -21,12 +21,12 @@ description: >
 2. **状态快照**。记录"本章结束时的事实状态"，而非叙事过程。
 3. **钩子显性化**。「待释放信息」明确列出，便于检查后续是否回收。
 4. **关系局部化**。只记本章实际出现或被提及的关系子集，不复制完整背景设定。
-5. **控制长度**。目标 200-400 字，复杂章节不超过 600 字。
+5. **控制长度**。目标 200-600 字，复杂章节不超过 1000 字。
 
 ## 指纹文件结构
 
 ```yaml
-# fingerprints/ch-XXX.fp
+# chapters-fingerprints/ch-XXX.fp
 ---
 chapter: "ch-XXX"
 title: "章节标题"
@@ -135,9 +135,9 @@ last_analyzed: "YYYY-MM-DDTHH:MM:SS"
 
 ### 执行步骤
 
-1. **读取目标章节** `chapters/ch-XXX.md`
+1. **读取目标章节** `chapters-story/ch-XXX.md`
 2. **逐维度提取**：按上述 8 个维度提取关键事实
-3. **生成指纹文件** `fingerprints/ch-XXX.fp`
+3. **生成指纹文件** `chapters-fingerprints/ch-XXX.fp`
 4. **输出摘要**：展示指纹内容 + 字数统计 + 提取的待释放信息数量
 
 ### 更新规则
@@ -188,7 +188,7 @@ last_analyzed: "YYYY-MM-DDTHH:MM:SS"
 ## 项目文件结构
 
 ```
-fingerprints/
+chapters-fingerprints/
   ch-001.fp
   ch-002.fp
   ...
@@ -199,26 +199,26 @@ fingerprints/
 ## 与其他 skill 的协作
 
 ```
-novel-write 重写 ch-005:
+novel-chapter-write 重写 ch-005:
   ├── 用户说"重写第 5 章"
-  ├── novel-write 建议："是否需要先更新/生成指纹？"
+  ├── novel-chapter-write 建议："是否需要先更新/生成指纹？"
   ├── 用户确认 → 调用 novel-fingerprint
   │       ├── 生成/更新 ch-005.fp
   │       ├── 提取 ch-001~004.fp 的累积事实
   │       ├── 提取 ch-006~010.fp 的引用关系
   │       └── 输出不一致点报告
   ├── 用户确认重写方案
-  ├── novel-write 执行重写
+  ├── novel-chapter-write 执行重写
   └── 调用 novel-fingerprint 更新 ch-005.fp
 
-novel-chapter-review 审核 ch-005:
+novel-chapter-write-review 审核 ch-005:
   ├── 用户说"审核第 5 章"
-  ├── novel-chapter-review 建议："是否需要指纹对比？"
+  ├── novel-chapter-write-review 建议："是否需要指纹对比？"
   ├── 用户确认 → 调用 novel-fingerprint
   │       ├── 读取 ch-005.fp
   │       ├── 对比前后章指纹
   │       └── 输出事实一致性报告
-  └── novel-chapter-review 综合输出审核意见
+  └── novel-chapter-write-review 综合输出审核意见
 ```
 
 ## 详细参考

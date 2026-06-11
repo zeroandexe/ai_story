@@ -22,7 +22,7 @@ exploration_mode: <inactive | active | converged>
 - **当前阶段**: <P1-P10 的代号 + 名称>
 - **总章节规划**: <X 章>
 - **已完成章节**: <Y 章>
-- **写作模式**: <planning（规划模式）| exploratory（探索模式）| formal（正式模式）>
+- **写作模式**: <planning（规划模式）| formal（正式模式）>
 
 ## 阶段进度
 
@@ -35,9 +35,9 @@ exploration_mode: <inactive | active | converged>
 | P5 | 章节规划 | <...> | `04-outline.md`, `05-index.md` | |
 | P5b | 线索追踪 | <...> | `04b-threads.md` | 可选 |
 | P5c | 偏好学习 | <...> | `92-preferences.md` | 可选 |
-| P6 | 正文写作 | <...> | `chapters/` | 当前写到第 X 章 |
+| P6 | 正文写作 | <...> | `chapters-story/` | 当前写到第 X 章 |
 | P7 | 设计审核 | <...> | `05-review.md` | 可选，建议在写作前完成 |
-| P8 | 章节审核 | <...> | `reviews/` | 可选，写作过程中按需执行 |
+| P8 | 章节审核 | <...> | `chapter-reviews/` | 可选，写作过程中按需执行 |
 | P9 | 全书审读 | <...> | `06-complete-review.md` | |
 | P9b | 素材整理 | <...> | `99-materials.md` | 可选 |
 | P10 | 项目完结 | <...> | - | |

@@ -10,7 +10,7 @@ description: >
   (5) 设计重点事件、情节链、冲突结构，
   (6) 编写或调整章节划分与详细大纲，
   (7) 查看或修改已有的小说设定文件，
-  (8) 根据审核报告（05-review.md 或 06-complete-review.md）修复 novel-review / novel-complete-review / novel-chapter-review 发现的问题和缺陷，
+  (8) 根据审核报告（05-review.md 或 06-complete-review.md）修复 novel-review / novel-complete-review / novel-chapter-write-review 发现的问题和缺陷，
   (9) 修复世界观逻辑漏洞、角色动机矛盾、情节断裂、大纲结构问题，
   (10) **基于 `00-meta.md` 重新生成世界观**：当用户要求「重新设计世界观」「按新元数据生成世界观」时，必须以 `00-meta.md` 为唯一依据重写 `01-world.md`，而非在旧文件上做局部修改，
   (11) **同步 `03-events.md` 内部段落**：当用户要求「根据重点事件链重新调整」「同步四五六」「对齐下游段落」时，执行事件链下游段落（对话预设计、场景预演、逻辑检查）的全量扫描与批量重写，保持"三、重点事件链"不变。
@@ -40,7 +40,9 @@ description: >
 01-world.md             # 世界观与故事背景
 02-characters.md        # 角色设定
 03-events.md            # 重点事件与情节链
-04-outline.md           # 全书章节划分与细纲（中短篇）或 卷级概述（长篇）
+04-outline.md           # 全局层：节奏总览、阶段划分、章节索引表、修订历史
+design-outline/         # 单章细纲目录
+  ch-001.md             # 各章独立细纲
 04b-threads.md          # [可选] 线索与伏笔追踪表
 05-index.md             # 章节内容索引（核心事件、角色、线索，不写字数/细节）
 
@@ -84,13 +86,13 @@ novel-concept (构思会话)              novel-design (设计会话)
 
 **关于 `05-index.md`**：
 - 在**设计阶段**（生成 `04-outline.md` 时），基于大纲生成 `05-index.md` 的框架，每章填充基本信息（标题、预估关联事件、出场角色）。
-- 在**写作阶段**，由 `novel-write` 每完成一章后更新对应条目（核心事件、实际线索释放/回收、角色状态变化）。
+- 在**写作阶段**，由 `novel-chapter-write` 每完成一章后更新对应条目（核心事件、实际线索释放/回收、角色状态变化）。
 - `05-index.md` 不记录字数、详细描写、对话等无关故事走向的细节，目标是让读者（和AI）快速了解全书脉络。
 
-**关于 `novel-write` 对设计文件的更新边界**：
-- `novel-write` **可以**更新：`05-index.md`（索引信息）、`02-characters.md` 中的「角色状态快照」表（仅追加本章角色状态，不修改角色基础设定）。
-- `novel-write` **不得**修改：`00-meta.md`、`01-world.md`、`03-events.md`、`04-outline.md` 的结构与细纲内容。
-- 若 `novel-write` 在写作中发现设计文件需要结构性调整（如大纲某章不可写、世界观设定矛盾），应在对话中向用户说明，由用户决定是否启动 `novel-design` 进行修改。
+**关于 `novel-chapter-write` 对设计文件的更新边界**：
+- `novel-chapter-write` **可以**更新：`05-index.md`（索引信息）、`02-characters.md` 中的「角色状态快照」表（仅追加本章角色状态，不修改角色基础设定）。
+- `novel-chapter-write` **不得**修改：`00-meta.md`、`01-world.md`、`03-events.md`、`04-outline.md` 的结构与细纲内容。
+- 若 `novel-chapter-write` 在写作中发现设计文件需要结构性调整（如大纲某章不可写、世界观设定矛盾），应在对话中向用户说明，由用户决定是否启动 `novel-design` 进行修改。
 
 ## 工作流概览
 
@@ -103,7 +105,7 @@ novel-concept (构思会话)              novel-design (设计会话)
 | 3 | `03-events.md` | 设计情节：核心冲突、重点事件、节奏曲线 |
 | 4 | `04-outline.md` + `volumes/*/04-outline.md` | 划分章节，编写每章细纲（场景、冲突、转折）。长篇作品分卷管理 |
 | 4b | `04b-threads.md` | [可选] 追踪伏笔、线索、角色状态变化 |
-| 5 | `05-index.md` + `volumes/*/05-index.md` | 生成章节内容索引框架（基于大纲，写作阶段由 novel-write 持续更新） |
+| 5 | `05-index.md` + `volumes/*/05-index.md` | 生成章节内容索引框架（基于大纲，写作阶段由 novel-chapter-write 持续更新） |
 
 **阶段跳转**：
 - 用户说"我想写个故事，但不知道怎么开始" → 进入阶段 -1，生成 `00-idea.md`
@@ -133,7 +135,7 @@ novel-concept (构思会话)              novel-design (设计会话)
 |----------|----------|----------|
 | "调整世界观里的力量体系" | 读取 `01-world.md` → 局部修改 → 按跨阶段修改指南检查连锁影响 | `01-world.md` + 关联文件 |
 | "**重新设计世界观**" / "**按新元数据生成世界观**" | **必须进入「重新生成入口」子流程（见下方）** | `01-world.md` + 关联文件（连锁影响报告） |
-| "改一下第三章大纲" | 读取 `04-outline.md` → 修改第 003 章细纲 → 同步更新 `05-index.md` | `04-outline.md`, `05-index.md` |
+| "改一下第三章大纲" | 读取 `design-outline/ch-003.md` → 修改细纲 → 同步更新 `05-index.md` | `design-outline/ch-003.md`, `05-index.md` |
 | "主角动机需要改" | 读取 `02-characters.md` → 修改主角设定 → 检查 `03-events.md` 和 `04-outline.md` | `02-characters.md` + 关联文件 |
 | "增加一个伏笔/线索" | 读取 `04b-threads.md` → 添加新线索 → 检查 `04-outline.md` 对应章节 | `04b-threads.md`, `04-outline.md` |
 | "重新设计第三章的场景预演" | 读取 `03-events.md` 中对应场景 → 重新进入预演迭代循环 | `03-events.md` |
@@ -209,12 +211,12 @@ novel-concept (构思会话)              novel-design (设计会话)
 3. **分阶段执行**（推荐）：
    - **阶段一**：先修改设计文件（`00-meta.md` ~ `04-outline.md`），不碰正文
    - **阶段二**：按新大纲逐章检查已有正文，标记需要重写的章节
-   - **阶段三**：配合 `novel-write` 对标记章节进行重写或批量同步
+   - **阶段三**：配合 `novel-chapter-write` 对标记章节进行重写或批量同步
 4. **版本保护**：
    - 重构前，建议 `novel-master` 在 `project-status.md` 中记录重构前的状态快照
    - 被大幅修改的文件在「修订历史」中标注 "重构：将 XXX 改为 YYY"
 5. **废弃内容处理**：
-   - 不再适用的正文章节移至 `archive/`（由 `novel-write` 执行）
+   - 不再适用的正文章节移至 `archive/`（由 `novel-chapter-write` 执行）
    - 废弃的设定在 `00-meta.md` 的「设计笔记」中标注为「已废弃：原设定为...，因...改为...」
 
 **注意事项**：
@@ -232,7 +234,7 @@ novel-concept (构思会话)              novel-design (设计会话)
 3. **生成修复影响报告**（可选，用户要求或涉及关键文件时）：
    - 分析每个修复方案可能波及的文件范围
    - 若修改世界观/核心规则/主角设定，扫描关联文件列出影响点
-   - 若已存在正文（`chapters/`），评估是否需要同步调整
+   - 若已存在正文（`chapters-story/`），评估是否需要同步调整
    - 向用户展示影响报告，由用户决定是否继续、调整修复顺序或跳过某些修复
 4. 逐条修复，每修复一条在对话中向用户确认。
 5. 更新受影响的设计文件版本号。

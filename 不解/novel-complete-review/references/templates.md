@@ -124,7 +124,7 @@ C. <方案描述>
 ║                                        ║
 ║ 详细记录：06-complete-review.md         ║
 ║                                        ║
-║ 下一步：使用 novel-design / novel-write ║
+║ 下一步：使用 novel-design / novel-chapter-write ║
 ║        修复 open 问题                   ║
 ╚════════════════════════════════════════╝
 ```

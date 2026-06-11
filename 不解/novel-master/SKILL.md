@@ -5,7 +5,7 @@ description: >
   当用户需要以下任务时使用此 skill：
   (1) 从零开始启动一个小说项目，不知道先做什么，
   (2) 想了解当前项目的整体进度和下一步建议，
-  (3) 不确定该用哪个子 skill（novel-concept / novel-design / novel-write 等），
+  (3) 不确定该用哪个子 skill（novel-concept / novel-design / novel-chapter-write 等），
   (4) 在创作过程中迷路，需要重新定位当前所处阶段，
   (5) 完成一个阶段后，需要确认下一阶段该做什么。
   不替代任何子 skill 的专业工作，只做「状态扫描 + 意图路由 + 推进建议」。
@@ -35,20 +35,22 @@ project-status.md    # 项目全局状态看板（本 skill 维护）
 |------|-----------|------|
 | `00-concept-report.md` | novel-concept | 故事种子报告 |
 | `00-meta.md` ~ `05-index.md` | novel-design | 设计文件体系 |
-| `02-characters.md` | novel-character | 角色设定（可被 design 调用） |
+| `02-characters.md` `characters/{角色名}.md` | novel-character | 角色设定（可被 design 调用） |
 | `04b-threads.md` | novel-design | 线索追踪（可选） |
 | `05-review.md` | novel-review | 设计审核报告 |
 | `06-complete-review.md` | novel-complete-review | 全书审读报告 |
-| `chapters/ch-XXX.md` | novel-write | 正文章节 |
-| `reviews/ch-XXX-review.md` | novel-chapter-review | 章节审核记录（可选） |
-| `92-preferences.md` | novel-write | 用户偏好学习（可选） |
+| `chapters-story/ch-XXX.md` | novel-chapter-write | 正文章节（生成与精修由 novel-chapter-write 执行） |
+| `character-memory/{角色名}.md` | novel-character-memory | 角色视角记忆库（按章节分块，可选） |
+| `chapter-reviews/ch-XXX-review.md` | novel-chapter-write-review | 章节审核记录（可选） |
+| `92-preferences.md` | novel-chapter-write | 用户偏好学习（可选） |
 | `99-materials.md` | 用户/任意 skill | 素材库（可选，用户选择性提供） |
+| `chapter-rehearsals/ch-xxx-script-origin.md` `chapter-rehearsals/ch-xxx-script-working.md`| novel-chapter-rehearsals | 基于正文章节的角色互动推演 |
 
 **规则**：
 - `project-status.md` 由 `novel-master` 创建和维护，其他 skill **只读不写**。
 - 其他 skill 执行完任务后，可在对话中向用户建议更新 `project-status.md`，但由 `novel-master` 实际写入。
 - `project-status.md` 使用 Markdown 格式，必须包含 YAML frontmatter（`title`、`version`、`updated`）。
-- **可选文件**（`92-preferences.md`、`99-materials.md`、`04b-threads.md`、`reviews/`）不存在时不影响任何功能。
+- **可选文件**（`92-preferences.md`、`99-materials.md`、`04b-threads.md`、`chapter-reviews/`）不存在时不影响任何功能。
 
 ## 项目阶段定义
 
@@ -61,10 +63,11 @@ project-status.md    # 项目全局状态看板（本 skill 维护）
 | P4 | 情节设计 | novel-design | `03-events.md` | 重点事件链和场景预演已确认 | 动笔前 |
 | P5 | 章节规划 | novel-design | `04-outline.md` + `05-index.md` | 章节细纲已完成 | 动笔前 |
 | P5b | 线索追踪 | novel-design | `04b-threads.md` | 线索和伏笔已规划（可选） | 动笔前 |
-| P5c | 偏好学习 | novel-write | `92-preferences.md` | 用户写作偏好已记录（可选） | 写作过程中 |
-| P6 | 正文写作 | novel-write | `chapters/ch-XXX.md` | 至少一章正文完成 | 设计完成后 |
+| P5c | 偏好学习 | novel-chapter-write | `92-preferences.md` | 用户写作偏好已记录（可选） | 写作过程中 |
+| P6 | 正文写作 | novel-chapter-write | `chapters-story/ch-XXX.md` | 至少一章正文完成 | 设计完成后 |
+| P6b | 正文精修 | novel-chapter-write | `chapters-story/ch-XXX.md`（修改记录） | 用户反馈迭代后完成 | P6 过程中 |
 | P7 | 设计审核 | novel-review | `05-review.md` | 设计文件已审核（可选） | **P6 之前或同步** |
-| P8 | 章节审核 | novel-chapter-review | `reviews/ch-XXX-review.md` | 关键章节已审核（可选） | P6 过程中 |
+| P8 | 章节审核 | novel-chapter-write-review | `chapter-reviews/ch-XXX-review.md` | 关键章节已审核（可选） | P6 过程中 |
 | P9 | 全书审读 | novel-complete-review | `06-complete-review.md` | 全书/分卷已审读 | 完稿或分卷完成时 |
 | P9b | 素材整理 | 用户主导 | `99-materials.md` | 素材库已建立（可选） | 任意时段 |
 | P10 | 项目完结 | novel-master | `project-status.md` 更新 | 用户确认完结 | 全部完成后 |
@@ -91,8 +94,8 @@ project-status.md    # 项目全局状态看板（本 skill 维护）
      - "从零开始，连想写什么都不知道" → 建议启动 **novel-concept**（P1）
      - "有模糊想法，但不知道怎么展开" → 建议启动 **novel-concept**（P1 快速问卷）
      - "已经想好了故事，需要设计世界观和角色" → 建议启动 **novel-design**（P2）
-     - "已经有完整设定，直接开始写" → 建议启动 **novel-write**（P6）
-     - "写了一些，想看看有什么问题" → 建议根据范围启动 **novel-chapter-review**（P7）或 **novel-review**（P8）
+     - "已经有完整设定，直接开始写" → 建议启动 **novel-chapter-write**（P6）
+     - "写了一些，想看看有什么问题" → 建议根据范围启动 **novel-chapter-write-review**（P8）或 **novel-review**（P7）
 
 ### 模式 B：状态扫描与恢复
 
@@ -101,7 +104,7 @@ project-status.md    # 项目全局状态看板（本 skill 维护）
 **步骤**：
 1. **扫描目录**：按优先级检查标志性文件：
    ```
-   chapters/ch-*.md     → 说明已进入写作阶段（P6+）
+   chapters-story/ch-*.md     → 说明已进入写作阶段（P6+）
    04-outline.md        → 说明已完成章节规划（P5）
    03-events.md         → 说明已完成情节设计（P4）
    02-characters.md     → 说明已完成角色设计（P3）
@@ -129,16 +132,19 @@ project-status.md    # 项目全局状态看板（本 skill 维护）
 | "重新设计世界观" / "按新元数据生成设定" | **novel-design** 阶段 1 重新生成 | 元数据变更后的世界观完全重写；`novel-design` 会先读取 `00-meta.md`，再按其中的约束重写 `01-world.md` |
 | "设计角色" / "人物设定" / "主角性格" | **novel-character** | 角色设计（可嵌入 novel-design P3）|
 | "写大纲" / "分章节" / "情节安排" | **novel-design** P4/P5 | 情节/章节规划 |
-| "写第 X 章" / "继续写" / "生成正文" | **novel-write** | 正文写作 |
-| "看看这一章写得怎样" / "审阅章节" | **novel-chapter-review** | 章节级审核 |
+| "写第 X 章" / "继续写" / "生成正文" / "生成第X章初稿" / "精修第 X 章" / "迭代修改" / "调整文风" / "润色" | **novel-chapter-write** | 正文章节的生成与迭代精修 |
+| "看看这一章写得怎样" / "审阅章节" | **novel-chapter-write-review** | 章节级审核 |
 | "设定有没有矛盾" / "大纲有没有问题" | **novel-review** | 设计文件审核 |
 | "全书审读" / "整体看看" / "结局怎么样" | **novel-complete-review** | 全书级审读 |
 | "修改世界观" / "调整大纲" / "修复设定" | **novel-design** 修复模式 | 定向修复 |
+| "更新第X章记忆" / "同步ch-XXX记忆" / "提取角色视角" | **novel-character-memory** | 角色视角记忆库维护（一次一章，按章节提取角色认知） |
+| "推演第X章" / "角色扮演第X章" / "推演第X章互动" / "检查第X章对话是否合理" / "让角色自己走一遍" / "继续排演" | **novel-chapter-rehearsals** | 场景排演（角色扮演式互动优化） |
+
 | "帮我整理一下" / "现在到哪了" / "下一步" | **novel-master** 模式 B | 状态扫描 |
 
 2. **检查前置条件**：
    - 若用户要求写第 50 章，但 `04-outline.md` 只有 30 章 → 提示用户先扩展大纲
-   - 若用户要求审核，但 `chapters/` 为空 → 提示用户先写正文
+   - 若用户要求审核，但 `chapters-story/` 为空 → 提示用户先写正文
    - 前置条件不满足时，向用户说明情况并提供选择（"先补上前置步骤" 或 "跳过，直接执行"）
 3. **给出明确建议**：
    - "根据你的需求，建议启动 **[skill 名称]**。"
@@ -157,80 +163,13 @@ project-status.md    # 项目全局状态看板（本 skill 维护）
 3. **询问用户选择**：
    - "进入下一阶段 [X]？"
    - "还是先审核一下当前阶段？"
-   - "或者你想先写几章试试？（探索模式）"
-
-### 模式 E：探索模式管理
-
-**触发**：用户选择不按部就班，而是边写边探索（如"我先随便写几章试试"）。
-
-**步骤**：
-1. **标记探索状态**：在 `project-status.md` 中标记 `exploration_mode: active`
-2. **记录探索产出**：追踪用户已写的探索章节，维护一个轻量级的「探索碎片清单」
-3. **适时提示收敛**：当探索积累到一定量（如 3-5 章或用户说"帮我整理一下"）时：
-   - 提供「探索收敛」选项（详见下方「探索收敛」章节）
-   - 或建议用户将探索内容整合进正式的设计文件
-4. **探索→正式转换**：用户决定"转正"时，或 `novel-write` 在探索写作中建议用户收敛时：
-   - 调用收敛流程，从探索章节反向提取设定
-   - 生成/更新 `00-meta.md`、`02-characters.md`、`04-outline.md`
-   - 更新 `project-status.md`，标记探索阶段已收敛
-
-**与 novel-write 的协作**：
-- `novel-write` 在探索模式下逐章进行轻量级的反向提取，在对话中展示临时草案，**不直接写入正式设计文件**
-- `novel-write` 可将用户确认的临时设定追加到 `00-idea.md`，作为素材积累
-- `novel-master` 在探索收敛时进行**系统性的全局整理**（扫描全部探索章节和 `00-idea.md`，生成完整、一致的正式设计文件）
-- 两者互补：novel-write 负责「写一章、提取一点」，novel-master 负责「积累够了、统一整理」
-
-## 探索收敛机制
-
-当用户在**无完整设计文件**的情况下通过 `novel-write` 生成了若干章节（探索模式），novel-master 提供**探索收敛**功能，将碎片化的探索内容整理为结构化的设计文件。
-
-### 适用场景
-- 用户说"我先写了 5 章，帮我整理一下设定"
-- 用户在探索模式下积累了大量素材，想要"转正"
-- 用户从其他工具迁移已有草稿，需要生成配套设计文件
-
-### 收敛流程
-
-1. **扫描探索内容**：读取 `chapters/` 中所有探索章节（标记为 `status: exploratory` 或未标记状态的早期章节）
-2. **反向提取元数据**：
-   - 从章节标题、风格、节奏推断 `00-meta.md` 的初稿（题材、风格基调、篇幅倾向）
-   - 从正文中的世界观暗示提取 `01-world.md` 的初稿
-3. **反向提取角色**：
-   - 从正文中识别所有出场角色
-   - 从对话、行为、心理活动中推断角色动机、性格、关系
-   - 生成 `02-characters.md` 初稿
-4. **反向提取情节**：
-   - 梳理已写章节的核心事件序列
-   - 推断核心冲突和故事走向
-   - 生成 `03-events.md` 初稿（已发生事件 + 推测的后续事件）
-5. **反向提取大纲**：
-   - 将已写章节转化为细纲格式
-   - 对未写章节预留占位并给出建议方向
-   - 生成 `04-outline.md` 初稿
-6. **用户确认与修正**：
-   - 向用户展示提取结果，明确标注"这是从正文中推断的，请确认或修正"
-   - 用户可逐项确认、修改或删除
-7. **写入文件**：用户确认后，写入对应设计文件
-8. **更新状态**：标记 `exploration_mode: converged`，更新 `project-status.md`
-
-### 收敛原则
-- **推断不等于设定**：所有反向提取的内容必须经用户确认才成为正式设定
-- **保留探索章节**：收敛后不删除原始探索章节，只更新其状态标记为 `converted`（作为正文保留）
-- **设计文件单轨制**：收敛生成的 `00-meta.md`、`02-characters.md` 等就是最终文件，**不保留**单独的"探索版"和"正式版"。用户后续可直接修改这些文件，与其他设计文件无异
-- **冲突提示**：若不同章节中对同一设定（如角色能力、地名）的描述不一致，必须向用户指出并请求裁决
-- **最小假设**：对未写部分不做过多假设，大纲中未写章节标注为 TBD
-
-### 与 novel-write 探索模式的关系
-- `novel-write` 支持探索模式写作（无完整大纲时边写边设计）
-- `novel-master` 提供探索收敛功能，将探索成果结构化
-- 两者配合：先探索 → 再收敛 → 再正式写作
 
 ## 修复闭环辅助
 
 novel-master 不替代用户决策，但在修复流程中提供辅助：
 
 1. **修复影响预警**：当用户准备修改关键设计文件时（如世界观），novel-master 可扫描并提示可能影响的其他文件：
-   - "修改 `01-world.md` 可能影响：`02-characters.md`（3 个角色的背景）、`03-events.md`（2 个事件的逻辑）、`chapters/ch-005.md`（已写正文的设定描述）"
+   - "修改 `01-world.md` 可能影响：`02-characters.md`（3 个角色的背景）、`03-events.md`（2 个事件的逻辑）、`chapters-story/ch-005.md`（已写正文的设定描述）"
 2. **修复后状态更新**：用户完成修复后，更新 `project-status.md` 中的相关阶段状态
 3. **复验提醒**：修复完成后，向用户提示："建议启动 [对应审核 skill] 进行复验，确认问题已解决且未引入新问题。"
 
@@ -252,7 +191,7 @@ exploration_mode: <inactive | active | converged>
 - **当前阶段**: <P1-P10 的代号 + 名称>
 - **总章节规划**: <X 章>
 - **已完成章节**: <Y 章>
-- **写作模式**: <planning（规划模式）| exploratory（探索模式）| formal（正式模式）>
+- **写作模式**: <planning（规划模式）| formal（正式模式）>
 
 ## 阶段进度
 
@@ -265,8 +204,9 @@ exploration_mode: <inactive | active | converged>
 | P5 | 章节规划 | <...> | `04-outline.md`, `05-index.md` | |
 | P5b | 线索追踪 | <...> | `04b-threads.md` | 可选 |
 | P5c | 偏好学习 | <...> | `92-preferences.md` | 可选 |
-| P6 | 正文写作 | <...> | `chapters/` | 当前写到第 X 章 |
-| P7 | 章节审核 | <...> | `reviews/` | 可选 |
+| P6 | 正文写作 | <...> | `chapters-story/` | 当前写到第 X 章 |
+| P6b | 正文精修 | <...> | `chapters-story/`（修改记录） | 可选 |
+| P7 | 章节审核 | <...> | `chapter-reviews/` | 可选 |
 | P8 | 设计审核 | <...> | `05-review.md` | 可选 |
 | P9 | 全书审读 | <...> | `06-complete-review.md` | |
 | P9b | 素材整理 | <...> | `99-materials.md` | 可选 |
@@ -289,7 +229,7 @@ exploration_mode: <inactive | active | converged>
 ```
 novel-master (协调层)
     │
-    ├── 用户说"想写小说" ───────→ 路由到 novel-concept / novel-design / novel-write
+    ├── 用户说"想写小说" ───────→ 路由到 novel-concept / novel-design / novel-chapter-write
     │
     ├── 子 skill 完成任务 ──────→ 更新 project-status.md，提示下一阶段
     │
@@ -297,7 +237,7 @@ novel-master (协调层)
     │
     ├── 用户要修改关键文件 ─────→ 扫描影响范围，提供预警
     │
-    └── 探索模式收敛 ───────────→ 执行收敛流程，更新设计文件
+
 ```
 
 **协作规则**：
@@ -308,5 +248,4 @@ novel-master (协调层)
 ## 详细参考
 
 - **状态扫描与路由的详细逻辑**：见 `references/workflow.md`
-- **探索收敛的详细步骤**：见 `references/workflow.md` 中「探索收敛详解」章节
 - **文件模板**：见 `references/templates.md`

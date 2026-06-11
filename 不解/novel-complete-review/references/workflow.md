@@ -14,7 +14,7 @@
    - `04-outline.md`
    - `04b-threads.md`（如有）
    - `05-index.md`（章节索引，如有）
-   - `chapters/` 目录下的所有章节文件
+   - `chapters-story/` 目录下的所有章节文件
    - `06-complete-review.md`（如有，说明是复验）
 2. **判断审读模式**：
    - 用户说"审读第 X 卷" → **分卷审读**
@@ -28,7 +28,7 @@
    - 读取 `05-review.md`（`novel-review` 的设计审核报告，如有）：
      - 提取已发现的设计层问题，避免在全书审读中重复发现同类问题
      - 关注未修复的 `open` 问题，在全书视角下评估其影响范围
-   - 读取 `reviews/cross-chapter-summary.md`（`novel-chapter-review` 的跨章汇总，如有）：
+   - 读取 `chapter-reviews/cross-chapter-summary.md`（`novel-chapter-write-review` 的跨章汇总，如有）：
      - 提取跨章观察（角色一致性、伏笔连续性、节奏变化）
      - 提取共性问题，作为全书审读的起点
      - 优先关注共性问题中标记为 `warning` 及以上的项
@@ -61,7 +61,7 @@
 【结构概览】<篇幅/已完成进度/关键幕节点>
 【主题】<核心主题/情感目标>
 
-已读取文件：00-meta.md, 04-outline.md, 04b-threads.md, 05-index.md, chapters/
+已读取文件：00-meta.md, 04-outline.md, 04b-threads.md, 05-index.md, chapters-story/
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
 
@@ -232,7 +232,7 @@ C. 在现有结局后增加尾声/番外，专门收束父亲失踪线
 ║ 详细记录：06-complete-review.md          ║
 ║                                        ║
 ║ 下一步建议：                            ║
-║ 1. 使用 novel-design 或 novel-write     ║
+║ 1. 使用 novel-design 或 novel-chapter-write     ║
 ║    修复标记为"待修复"的问题              ║
 ║ 2. 修复完成后，再次启动                  ║
 ║    novel-complete-review 进行复验        ║

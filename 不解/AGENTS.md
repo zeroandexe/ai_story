@@ -30,11 +30,14 @@
 | "设计世界观" / "设定背景" | **novel-design** P2/P1 | 框架/世界观设计 |
 | "设计角色" / "人物设定" | **novel-character** | 角色设计 |
 | "写大纲" / "分章节" / "情节安排" | **novel-design** P4/P5 | 情节/章节规划 |
-| "写第 X 章" / "继续写" / "生成正文" | **novel-write** | 正文写作 |
-| "审阅章节" | **novel-chapter-review** | 章节级审核 |
+| "写第 X 章" / "对第X章进行润色" / "生成第X章" / "精修第X章" | **novel-chapter-write** | 正文章节的生成与迭代精修（**不含"协作"二字**） |
+| "协作处理第X章" / "搭档看看第X章" / "这段怎么改" / "这里怪怪的" / "这段 AI 味太重" | **novel-chapter-write-partner** | 片段级创意协作，副作者模式（**含"协作"或"搭档"二字即路由到 Partner**，无论是否提及章节号） |
+| "推演章节" | **novel-chapter-rehearsals** | 章节级角色行为推演 |
+| "审阅章节" | **novel-chapter-write-review** | 章节级审核 |
 | "设定有没有矛盾" / "大纲有没有问题" | **novel-review** | 设计文件审核 |
 | "全书审读" / "整体看看" | **novel-complete-review** | 全书级审读 |
 | "修改设定" / "调整大纲" / "修复设定" | **novel-design** 修复模式 | 定向修复 |
+| "更新第X章记忆" / "同步ch-XXX记忆" / "提取角色视角" | **novel-character-memory** | 角色视角记忆库维护（一次一章） |
 | "现在到哪了" / "下一步" | **novel-master** 模式 B | 状态扫描 |
 
 ### 第三步：读取对应子 skill 并执行
@@ -52,11 +55,14 @@
 | novel-concept | `novel-concept/SKILL.md` | 故事构思与灵感收敛 |
 | novel-design | `novel-design/SKILL.md` | 世界观/角色/情节/大纲设计、修复模式 |
 | novel-character | `novel-character/SKILL.md` | 角色专门设计、迭代与诊断 |
-| novel-write | `novel-write/SKILL.md` | 正文生成、润色、修改 |
+| novel-chapter-write | `novel-chapter-write/SKILL.md` | 正文章节生成与迭代精修 |
+| novel-chapter-rehearsals | `novel-chapter-rehearsals/SKILL.md` | 章节角色的互动推理与演绎 |
 | novel-review | `novel-review/SKILL.md` | 设计文件独立审核 |
 | novel-complete-review | `novel-complete-review/SKILL.md` | 全书级审读 |
-| novel-chapter-review | `novel-chapter-review/SKILL.md` | 单章审核 |
+| novel-chapter-write-review | `novel-chapter-write-review/SKILL.md` | 单章审核 |
+| novel-chapter-write-partner | `novel-chapter-write-partner/SKILL.md` | 片段级创意协作、副作者模式 |
 | novel-fingerprint | `novel-fingerprint/SKILL.md` | 章节指纹提取与事实追踪 |
+| novel-character-memory | `novel-character-memory/SKILL.md` | 角色视角记忆库维护 |
 
 ## 项目文件结构
 
@@ -67,16 +73,20 @@
 03-events.md            # 重点事件与情节链
 04-outline.md           # 章节划分与细纲（由 novel-design 生成）
 04b-threads.md          # [可选] 线索与伏笔追踪表
-05-index.md             # 章节内容索引
-chapters/               # 正文章节（由 novel-write 生成）
-fingerprints/           # 章节指纹（由 novel-fingerprint 生成）
-reviews/                # 审核记录（由 novel-review / novel-chapter-review 生成）
+05-index.md             # 章节内容索引（不能作为novel-chapter-write的有效输入）
+chapters-story/               # 正文章节（由 novel-chapter-write 生成与精修）
+character-memory/               # 角色视角记忆库（由 novel-character-memory 维护）
+chapters-fingerprints/           # 章节指纹（由 novel-fingerprint 生成）
+chapter-rehearsals/                # 场景排演记录（由 novel-chapter-rehearsals 生成）
+chapter-reviews/                # 审核记录（由 novel-review / novel-chapter-write-review 生成）
 project-status.md       # 项目全局状态看板（由 novel-master 维护）
 ```
 
 ## 注意事项
-
+0. **禁止访问junk目录**：junk目录是一个垃圾放置目录，里面的文件均为无效内容，不能访问。
 1. **关键字唯一性**：「小说工厂」是本项目的唯一触发关键字。不要通过其他关键词（如"写小说""设计故事"等）推断用户意图。
 2. **skill 不自动激活**：即使对话上下文明显与小说创作相关（如用户之前讨论过角色设定），如果当前输入中没有「小说工厂」关键字，仍不自动激活 skill。
 3. **novel-master 的必要性**：`novel-master` 是 skill 系统的入口，负责状态扫描和路由。激活 skill 后，**必须先读取 `novel-master/SKILL.md`**，不能直接跳转到子 skill。
-4. **只读不写边界**：各 skill 对项目文件的读写权限不同（如 `novel-review` 只读不写），执行时必须遵守对应 skill 的核心原则。
+4. **只读不写边界**：各 skill 对项目文件的读写权限不同（如 `novelchapter-write-review` 只读不写），执行时必须遵守对应 skill 的核心原则。
+5. **冲突裁决**：00-meta.md与01-world.md冲突以01-world.md为准；01-world.md与02-characters.md冲突以02-characters.md为准；02-characters.md与03-events.md冲突以03-events.md为准，03-events.md与`chapters-fingerprints/ch-{XXX}.fp`和`chapters-story/ch-{XXX}.md`冲突，则按照`chapters-fingerprints/ch-{XXX}.fp`/`chapters-story/ch-{XXX}.md`为准。
+6. **字数限制**：所有章节的字数均为及参考字数，不能低于当前的参考字数；有允许必要的字数超越，但严禁超过50%，任何字数相关的限制以本条为准。

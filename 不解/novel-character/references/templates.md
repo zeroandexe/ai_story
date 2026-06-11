@@ -79,7 +79,7 @@ updated: "YYYY-MM-DD"
 | 010 | 第一次成长 | 开始动摇 | 经历挫折 |
 | ... | ... | ... | ... |
 
-> 本表由 `novel-write` 在写作阶段持续更新，`novel-character` 在迭代时参考。
+> 本表由 `novel-chapter-write` 在写作阶段持续更新，`novel-character` 在迭代时参考。
 
 <!-- 最近更新: YYYY-MM-DD - <极简备注，1-2 行> -->
 ```

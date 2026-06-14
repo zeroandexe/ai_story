@@ -32,7 +32,7 @@ exploration_mode: <inactive | active | converged>
 | P2 | 框架设计 | <...> | `00-meta.md`, `01-world.md` | |
 | P3 | 角色设计 | <...> | `02-characters.md` | |
 | P4 | 情节设计 | <...> | `03-events.md` | |
-| P5 | 章节规划 | <...> | `04-outline.md`, `05-index.md` | |
+| P5 | 章节规划 | <...> | `04-outline.md` | |
 | P5b | 线索追踪 | <...> | `04b-threads.md` | 可选 |
 | P5c | 偏好学习 | <...> | `92-preferences.md` | 可选 |
 | P6 | 正文写作 | <...> | `chapters-story/` | 当前写到第 X 章 |

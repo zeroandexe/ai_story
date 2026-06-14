@@ -38,6 +38,9 @@
 | "全书审读" / "整体看看" | **novel-complete-review** | 全书级审读 |
 | "修改设定" / "调整大纲" / "修复设定" | **novel-design** 修复模式 | 定向修复 |
 | "更新第X章记忆" / "同步ch-XXX记忆" / "提取角色视角" | **novel-character-memory** | 角色视角记忆库维护（一次一章） |
+| "分析风格" / "学习 `xx路径文件` 的风格" / "学习风格" / "提取风格" / "对比风格" / "风格画像" | **novel-style-analyzer** | 小说叙事工艺提取与风格画像学习 |
+| "用风格 X 改写" / "按照 `xx` 风格写一个例子" / "按照 `xx` 风格仿写 `xx路径文件`" / "按照 `xx` 风格写一个 `例子` 的小故事" / "按风格 X 写个示例" / "把这段转换成风格 X" / "试试风格 X" | **novel-style-analyzer** | 按已学叙事工艺风格改写或生成示例，供正式写作前参考 |
+| "展示当前已学习了哪些风格" / "展示 `xx` 风格的学习情况" / "学了哪些风格" / "展示风格 X" / "风格列表" | **novel-style-analyzer** | 查询已学习的风格画像 |
 | "现在到哪了" / "下一步" | **novel-master** 模式 B | 状态扫描 |
 
 ### 第三步：读取对应子 skill 并执行
@@ -55,7 +58,7 @@
 | novel-concept | `novel-concept/SKILL.md` | 故事构思与灵感收敛 |
 | novel-design | `novel-design/SKILL.md` | 世界观/角色/情节/大纲设计、修复模式 |
 | novel-character | `novel-character/SKILL.md` | 角色专门设计、迭代与诊断 |
-| novel-chapter-write | `novel-chapter-write/SKILL.md` | 正文章节生成与迭代精修 |
+| novel-chapter-write | `novel-chapter-write/SKILL.md` | 正文章节生成与迭代精修，刚技能必须严格深入思考，该技能的产出直接影响了作者的工作量与小说的质量 |
 | novel-chapter-rehearsals | `novel-chapter-rehearsals/SKILL.md` | 章节角色的互动推理与演绎 |
 | novel-review | `novel-review/SKILL.md` | 设计文件独立审核 |
 | novel-complete-review | `novel-complete-review/SKILL.md` | 全书级审读 |
@@ -63,6 +66,13 @@
 | novel-chapter-write-partner | `novel-chapter-write-partner/SKILL.md` | 片段级创意协作、副作者模式 |
 | novel-fingerprint | `novel-fingerprint/SKILL.md` | 章节指纹提取与事实追踪 |
 | novel-character-memory | `novel-character-memory/SKILL.md` | 角色视角记忆库维护 |
+| novel-style-analyzer | `novel-style-analyzer/SKILL.md` | 小说叙事工艺提取与风格画像学习 |
+
+
+## 工具清单
+| 工具 | 调用格式例子 | 作用 |
+| ---- | ---- | ---- |
+|正文字数统计 | tools/count_words.py chapters-story/ch-xxx.md | 得到文本里中英文的字数 |
 
 ## 项目文件结构
 
@@ -73,12 +83,14 @@
 03-events.md            # 重点事件与情节链
 04-outline.md           # 章节划分与细纲（由 novel-design 生成）
 04b-threads.md          # [可选] 线索与伏笔追踪表
-05-index.md             # 章节内容索引（不能作为novel-chapter-write的有效输入）
 chapters-story/               # 正文章节（由 novel-chapter-write 生成与精修）
 character-memory/               # 角色视角记忆库（由 novel-character-memory 维护）
 chapters-fingerprints/           # 章节指纹（由 novel-fingerprint 生成）
 chapter-rehearsals/                # 场景排演记录（由 novel-chapter-rehearsals 生成）
 chapter-reviews/                # 审核记录（由 novel-review / novel-chapter-write-review 生成）
+style-profiles/                 # 风格画像库（由 novel-style-analyzer 生成）
+  ├── _index.md                 # 全局公共索引：所有已学风格的概览
+  └── {style-tag}.md            # 个体风格文件：单个风格的完整画像
 project-status.md       # 项目全局状态看板（由 novel-master 维护）
 ```
 

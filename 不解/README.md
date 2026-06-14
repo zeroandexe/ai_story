@@ -70,7 +70,7 @@
 |-------|---------|---------|
 | **[novel-master](novel-master/SKILL.md)** | 项目协调、状态看板、阶段路由、文件变更检测 | `project-status.md` |
 | **[novel-concept](novel-concept/SKILL.md)** | 故事构思、DNA检测问卷、灵感收敛 | `00-concept-report.md` |
-| **[novel-design](novel-design/SKILL.md)** | 世界观、角色、情节、大纲的系统性设计；**支持元数据变更后的世界观完全重写**；**支持 `03-events.md` 内部段落同步（根据事件链自动重写对话预设计、场景预演和逻辑检查）** | `00-meta.md` ~ `05-index.md` |
+| **[novel-design](novel-design/SKILL.md)** | 世界观、角色、情节、大纲的系统性设计；**支持元数据变更后的世界观完全重写**；**支持 `03-events.md` 内部段落同步（根据事件链自动重写对话预设计、场景预演和逻辑检查）** | `00-meta.md` ~ `04b-threads.md` |
 | **[novel-character](novel-character/SKILL.md)** | 角色创建、迭代、诊断、关系网、**声音指纹设计** | `02-characters.md` |
 | **[novel-chapter-rehearsals](novel-chapter-rehearsals/SKILL.md)** | **角色互动推演** | `chapter-rehearsals/ch-xxx/script-origin.md`, `chapter-rehearsals/ch-xxx/script-working.md` |
 | **[novel-chapter-write](novel-chapter-write/SKILL.md)** | 正文章节的生成与迭代精修，内建全部质量约束（感知优先、伪装结构、动作四问、情感剂量），支持基于审核报告的定向修复 | `chapters-story/ch-XXX.md` |
@@ -95,7 +95,6 @@
 | `03-events.md` | "小说工厂，设计情节" / "小说工厂，情节安排" / "小说工厂，重点事件链" | **novel-design** (阶段 3) |
 | `04-outline.md` | "小说工厂，写大纲" / "小说工厂，分章节" / "小说工厂，章节规划" | **novel-design** (阶段 4/5) |
 | `04b-threads.md` | "小说工厂，设计线索" / "小说工厂，规划伏笔" | **novel-design** (阶段 5b，可选) |
-| `05-index.md` | 随 `04-outline.md` 同步生成 | **novel-design** (阶段 5) |
 | `chapter-reviews/ch-XXX-review.md` | "小说工厂，审阅第X章" / "小说工厂，看看这一章写得怎样" | **novel-chapter-write-review** |
 | `chapters-story/ch-XXX.md`（生成/精修/按审核意见修复） | "小说工厂，写第X章" / "小说工厂，精修第X章" / "小说工厂，对第X章进行润色" / "小说工厂，按审核意见修复第X章" | **novel-chapter-write** |
 | `05-review.md` | "小说工厂，审核设计" | **novel-review** |
@@ -122,7 +121,6 @@ project-status.md      # 项目全局状态看板（novel-master 维护）
 03-events.md           # 重点事件链（novel-design）
 04-outline.md          # 章节细纲（novel-design）
 04b-threads.md         # 线索追踪表（novel-design，可选）
-05-index.md            # 章节内容索引（novel-design 建框架，novel-chapter-write 更新）
 05-review.md           # 设计审核报告（novel-review）
 06-complete-review.md  # 全书审读报告（novel-complete-review）
 chapters-story/
@@ -194,10 +192,10 @@ novel-master 启动 → novel-design 阶段 0~5 → novel-chapter-write 正文�
 ## 协作规则
 
 - **novel-master** 是唯一写入 `project-status.md` 的 skill，负责检测文件变更并提示连锁影响
-- **novel-design** 是设计文件（`00-meta.md` ~ `05-index.md`）的唯一权威维护者，**支持元数据变更后的世界观完全重写**
+- **novel-design** 是设计文件（`00-meta.md` ~ `04b-threads.md`）的唯一权威维护者，**支持元数据变更后的世界观完全重写**
 - **novel-chapter-write** 基于设计文件生成或修改高质量文学正文写入 `chapters-story/ch-XXX.md`，生成本章指纹。支持基于用户反馈和审核报告的无限次迭代精修
 - **novel-character** 负责角色**个体**的声音指纹设计，写入 `02-characters.md`；`novel-chapter-write` 负责**通用对话规则**和按设计执行
-- **novel-chapter-write** 可更新 `05-index.md` 和 `02-characters.md` 中的「角色状态快照」，但不得修改角色基础设定和 `04-outline.md` 的正式细纲
+- **novel-chapter-write** 可更新 `02-characters.md` 中的「角色状态快照」，但不得修改角色基础设定和 `04-outline.md` 的正式细纲
 - **novel-review / novel-chapter-write-review / novel-complete-review** 只读不修改，通过对话交互发现问题
 - **novel-fingerprint** 生成并维护指纹文件，其他 skill **只读不写**
 - **novel-character-memory** 按章节提取角色视角认知并维护记忆库，其他 skill **只读不写**

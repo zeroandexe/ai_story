@@ -184,7 +184,7 @@ chapters-story/ch-*.md       → 已有正文，可能处于写作阶段
    - 修改 `01-world.md` 的规则 → 扫描 `02-characters.md`（角色能力是否仍合理）、`03-events.md`（事件逻辑）、`chapters-story/`（已写正文中的设定描述）
    - 修改 `02-characters.md` 的动机 → 扫描 `03-events.md`（事件动机）、`04-outline.md`（章节目标）
    - 修改 `03-events.md` → 扫描 `04-outline.md`（对应章节）、`04b-threads.md`（线索关联）
-   - 修改 `04-outline.md` → 扫描 `chapters-story/`（已写章节是否需要调整）、`05-index.md`
+   - 修改 `04-outline.md` → 扫描 `chapters-story/`（已写章节是否需要调整）
 4. **生成影响报告**：
 
 ```markdown
@@ -209,7 +209,7 @@ chapters-story/ch-*.md       → 已有正文，可能处于写作阶段
 ### 检测逻辑
 
 1. **扫描关键文件修改时间**：
-   - 比较 `00-meta.md` ~ `05-index.md` 的最后修改时间与 `project-status.md` 的 `updated` 字段
+   - 比较 `00-meta.md` ~ `04b-threads.md` 的最后修改时间与 `project-status.md` 的 `updated` 字段
    - 若设计文件修改时间晚于 `project-status.md` → 触发检测
 
 2. **判断变更类型**：
@@ -260,6 +260,6 @@ chapters-story/ch-*.md       → 已有正文，可能处于写作阶段
 分卷相关的文件扩展：
 - `04-outline.md`：保留全书级卷划分概述
 - `volumes/vol-01/04-outline.md`：每卷独立细纲（可选，由 novel-design 管理）
-- `volumes/vol-01/05-index.md`：每卷独立索引（可选）
+
 
 `novel-master` 不负责创建分卷文件，但负责在 `project-status.md` 中追踪分卷状态。分卷文件由 `novel-design` 在阶段 4 根据篇幅判断是否需要创建。

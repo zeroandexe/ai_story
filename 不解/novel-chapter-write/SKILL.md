@@ -44,18 +44,23 @@ description: >
 01-world.md             # 世界观参考
 02-characters.md        # 角色设定参考
 03-events.md            # 事件链参考
-04-outline.md           # 章节细纲（必读）或卷级概述（长篇）
-05-index.md             # 章节内容索引（写作后更新，不作为正文写作的依据）
+04-outline.md           # 章节大纲索引（必读）：列出章节号、标题、阶段、节奏总览，并链接到各章独立细纲
+  design-outline/ch-XXX.md  # 章节独立细纲（必读）：包含场景、角色、目标、冲突、转折、钩子、字数等
 04b-threads.md          # 线索追踪表（选读）
 92-preferences.md       # 用户偏好（选读）
 
 volumes/vol-XX/         # 长篇小说分卷（>50章时）
-  04-outline.md         # 该卷细纲（分卷时必读）
-  05-index.md           # 该卷索引（写作后更新，不作为正文写作的依据）
+  04-outline.md         # 该卷章节大纲索引（分卷时必读）
+  design-outline/ch-XXX.md  # 该卷章节独立细纲（分卷时必读）
 
 chapters-story/
   ch-001.md             # 章节正文
   ch-002.md
+  ...
+
+character-memory/       # 角色视角记忆库（必读输入）：记录各角色截至当前章的认知状态
+  陈默.md
+  苏晓棠.md
   ...
 
 references/iteration-configs/   # 迭代类型配置（用户维护）
@@ -73,7 +78,7 @@ references/iteration-configs/   # 迭代类型配置（用户维护）
 
 ### 首次生成（V1）
 
-扫描项目 → 加载上下文 → 生成正文 → 自检 → 写入 `chapters-story/ch-XXX.md` → 更新 `05-index.md`
+扫描项目 → 加载上下文 → 生成正文 → 自检 → 写入 `chapters-story/ch-XXX.md`
 
 详细步骤、数字过滤规则、上下文加载协议、自检清单见 `references/workflow.md` → 任务 A。
 
@@ -93,7 +98,7 @@ references/iteration-configs/   # 迭代类型配置（用户维护）
 
 **类型驱动模式**：读取对应迭代配置 → 按配置执行修改。各类型处理范围详见 `references/iteration-types.md`。
 
-**基于审核意见的修复**：接收 `novel-chapter-review` 的审核报告 → 按报告中的`修复类型`分组 → 同类型问题用类型驱动，跨维度问题用诊断驱动 → 执行修改。详见 `references/workflow.md` → 任务 B →「额外入口：基于审核意见的修复」。
+**基于审核意见的修复**：接收 `novel-chapter-write-review` 输出的 `chapter-reviews/ch-XXX-review.md` → 完整加载正文生成上下文 → 解析问题清单与保护清单 → 评估局部/中度/全文重写范围 → 用正文生成标准执行定向重写 → 自检 → 写入文件。详见 `references/workflow.md` → 任务 B →「任务 B-1：基于审核意见的修复」。
 
 ### 重构章节（Rebuild）
 
@@ -104,7 +109,7 @@ references/iteration-configs/   # 迭代类型配置（用户维护）
 - 重构：允许完全重写，可能改变情节、角色反应、信息释放节奏
 
 **前置分析（必须执行）**：
-1. 扫描前文指纹 → 提取「前文事实摘要」
+1. 扫描前文角色记忆 → 提取「前文事实摘要」
 2. 分析目标章节 → 提取「本章当前假设摘要」
 3. 一致性评估 → 输出「不一致评估报告」（致命/警告/建议分级）
 4. 改动范围评估 → 建议局部/中度/完全重写
@@ -175,7 +180,7 @@ references/iteration-configs/   # 迭代类型配置（用户维护）
 | 探索写作 | 用户提供片段 → 扩展 → 反向提取临时设定 → 对话中展示草案供用户确认 | `references/workflow.md` → 任务 G |
 | 探索收敛 | 用户积累足够探索内容后，由 `novel-master` 统一整理为正式设计文件 | `novel-master` 探索收敛模式 |
 | 批量同步 | 用户确认设计变更后，定位受影响段落 → 生成替换建议 → 用户确认后批量更新 | `references/workflow.md` → 任务 H |
-| 删除/合并/拆分章节 | 按用户决策处理正文文件，同步更新 `05-index.md` | `references/workflow.md` → 任务 I |
+| 删除/合并/拆分章节 | 按用户决策处理正文文件 | `references/workflow.md` → 任务 I |
 | 重写片段 | 替换章节中的特定段落 | `references/workflow.md` → 任务 D |
 | 连续写作 | "继续写"时自动找到下一章并生成 | `references/workflow.md` →「连续写作模式」 |
 
@@ -185,9 +190,9 @@ references/iteration-configs/   # 迭代类型配置（用户维护）
 
 | 文档 | 内容 |
 |------|------|
-| `references/workflow.md` | 各任务（A-I）的详细执行步骤、通用协议（上下文加载/自检/索引更新） |
+| `references/workflow.md` | 各任务（A-I）的详细执行步骤、通用协议（上下文加载/自检） |
 | `references/diagnostics.md` | 六维文学诊断框架：指标定义、逐段扫描清单、诊断报告规范、修改方案机制 |
 | `references/madness.md` | 渐进式疯狂：阶段配置模板、默认五阶段约束、执行方式、阶段调整指南 |
 | `references/iteration-types.md` | 8 种迭代类型的处理范围、配置加载方式、六维→类型映射 |
-| `references/templates.md` | 章节文件模板、梗概模板、索引模板、一致性检查报告格式 |
+| `references/templates.md` | 章节文件模板、梗概模板、一致性检查报告格式 |
 | `references/iteration-configs/*.md` | 用户维护的迭代偏好配置（对话、节奏、角色等） |

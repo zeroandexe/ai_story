@@ -34,7 +34,7 @@ project-status.md    # 项目全局状态看板（本 skill 维护）
 | 文件 | 负责 Skill | 说明 |
 |------|-----------|------|
 | `00-concept-report.md` | novel-concept | 故事种子报告 |
-| `00-meta.md` ~ `05-index.md` | novel-design | 设计文件体系 |
+| `00-meta.md` ~ `04b-threads.md` | novel-design | 设计文件体系 |
 | `02-characters.md` `characters/{角色名}.md` | novel-character | 角色设定（可被 design 调用） |
 | `04b-threads.md` | novel-design | 线索追踪（可选） |
 | `05-review.md` | novel-review | 设计审核报告 |
@@ -45,12 +45,14 @@ project-status.md    # 项目全局状态看板（本 skill 维护）
 | `92-preferences.md` | novel-chapter-write | 用户偏好学习（可选） |
 | `99-materials.md` | 用户/任意 skill | 素材库（可选，用户选择性提供） |
 | `chapter-rehearsals/ch-xxx-script-origin.md` `chapter-rehearsals/ch-xxx-script-working.md`| novel-chapter-rehearsals | 基于正文章节的角色互动推演 |
+| `style-profiles/_index.md` | novel-style-analyzer | 风格画像全局公共索引（可选） |
+| `style-profiles/{style-tag}.md` | novel-style-analyzer | 个体风格画像文件（可选，供写作时作为风格依据） |
 
 **规则**：
 - `project-status.md` 由 `novel-master` 创建和维护，其他 skill **只读不写**。
 - 其他 skill 执行完任务后，可在对话中向用户建议更新 `project-status.md`，但由 `novel-master` 实际写入。
 - `project-status.md` 使用 Markdown 格式，必须包含 YAML frontmatter（`title`、`version`、`updated`）。
-- **可选文件**（`92-preferences.md`、`99-materials.md`、`04b-threads.md`、`chapter-reviews/`）不存在时不影响任何功能。
+- **可选文件**（`92-preferences.md`、`99-materials.md`、`04b-threads.md`、`chapter-reviews/`、`style-profiles/`）不存在时不影响任何功能。
 
 ## 项目阶段定义
 
@@ -61,7 +63,7 @@ project-status.md    # 项目全局状态看板（本 skill 维护）
 | P2 | 框架设计 | novel-design | `00-meta.md` + `01-world.md` | 世界观和元数据已确定 | 动笔前 |
 | P3 | 角色设计 | novel-character / novel-design | `02-characters.md` | 核心角色档案已确认 | 动笔前 |
 | P4 | 情节设计 | novel-design | `03-events.md` | 重点事件链和场景预演已确认 | 动笔前 |
-| P5 | 章节规划 | novel-design | `04-outline.md` + `05-index.md` | 章节细纲已完成 | 动笔前 |
+| P5 | 章节规划 | novel-design | `04-outline.md` | 章节细纲已完成 | 动笔前 |
 | P5b | 线索追踪 | novel-design | `04b-threads.md` | 线索和伏笔已规划（可选） | 动笔前 |
 | P5c | 偏好学习 | novel-chapter-write | `92-preferences.md` | 用户写作偏好已记录（可选） | 写作过程中 |
 | P6 | 正文写作 | novel-chapter-write | `chapters-story/ch-XXX.md` | 至少一章正文完成 | 设计完成后 |
@@ -139,6 +141,10 @@ project-status.md    # 项目全局状态看板（本 skill 维护）
 | "修改世界观" / "调整大纲" / "修复设定" | **novel-design** 修复模式 | 定向修复 |
 | "更新第X章记忆" / "同步ch-XXX记忆" / "提取角色视角" | **novel-character-memory** | 角色视角记忆库维护（一次一章，按章节提取角色认知） |
 | "推演第X章" / "角色扮演第X章" / "推演第X章互动" / "检查第X章对话是否合理" / "让角色自己走一遍" / "继续排演" | **novel-chapter-rehearsals** | 场景排演（角色扮演式互动优化） |
+| "分析风格" / "学习 `xx路径文件` 的风格" / "学习风格" / "提取风格" / "风格画像" | **novel-style-analyzer** | 从单章或短篇中提取叙事工艺风格画像 |
+| "对比风格" / "比较风格" / "风格差异" | **novel-style-analyzer** | 两个文本或已学风格与新文本的叙事工艺风格对比 |
+| "展示当前已学习了哪些风格" / "展示 `xx` 风格的学习情况" / "学了哪些风格" / "展示风格 X" / "风格列表" | **novel-style-analyzer** | 查询已学习的风格画像 |
+| "用风格 X 改写" / "按照 `xx` 风格写一个例子" / "按照 `xx` 风格仿写 `xx路径文件`" / "按照 `xx` 风格写一个 `例子` 的小故事" / "按风格 X 写个示例" / "把这段转换成风格 X" / "试试风格 X" | **novel-style-analyzer** | 按已学叙事工艺风格改写或生成示例，供正式写作前参考 |
 
 | "帮我整理一下" / "现在到哪了" / "下一步" | **novel-master** 模式 B | 状态扫描 |
 
@@ -201,7 +207,7 @@ exploration_mode: <inactive | active | converged>
 | P2 | 框架设计 | <...> | `00-meta.md`, `01-world.md` | |
 | P3 | 角色设计 | <...> | `02-characters.md` | |
 | P4 | 情节设计 | <...> | `03-events.md` | |
-| P5 | 章节规划 | <...> | `04-outline.md`, `05-index.md` | |
+| P5 | 章节规划 | <...> | `04-outline.md` | |
 | P5b | 线索追踪 | <...> | `04b-threads.md` | 可选 |
 | P5c | 偏好学习 | <...> | `92-preferences.md` | 可选 |
 | P6 | 正文写作 | <...> | `chapters-story/` | 当前写到第 X 章 |

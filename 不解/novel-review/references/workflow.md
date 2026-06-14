@@ -16,7 +16,7 @@
    - `03-events.md`
    - `04-outline.md`
    - `05-review.md`（如有，说明是复验）
-   - **分卷文件**（如有）：若存在 `volumes/vol-XX/` 目录，审核涉及该卷的内容时，需额外读取该卷的 `volumes/vol-XX/04-outline.md` 和 `volumes/vol-XX/05-index.md`
+   - **分卷文件**（如有）：若存在 `volumes/vol-XX/` 目录，审核涉及该卷的内容时，需额外读取该卷的 `volumes/vol-XX/04-outline.md`
 2. 若缺少关键文件（如没有 `04-outline.md`），提示用户："缺少章节大纲，审核将跳过 L2 结构质量层。是否继续？"
 3. 读取所有存在的设计文件，建立完整上下文。
 4. 若存在 `05-review.md`，识别其版本，判断是首次审核还是复验。

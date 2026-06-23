@@ -33,7 +33,8 @@
 | "写第 X 章" / "对第X章进行润色" / "生成第X章" / "精修第X章" | **novel-chapter-write** | 正文章节的生成与迭代精修（**不含"协作"二字**） |
 | "协作处理第X章" / "搭档看看第X章" / "这段怎么改" / "这里怪怪的" / "这段 AI 味太重" | **novel-chapter-write-partner** | 片段级创意协作，副作者模式（**含"协作"或"搭档"二字即路由到 Partner**，无论是否提及章节号） |
 | "推演章节" | **novel-chapter-rehearsals** | 章节级角色行为推演 |
-| "审阅章节" | **novel-chapter-write-review** | 章节级审核 |
+| "审核第X章的设定/逻辑/互动/文学" | **novel-chapter-write-review** | 单章单 Pass 审核 |
+| "复验第X章" | **novel-chapter-write-review** | 基于已有 `review.md` 复验对应 Pass |
 | "设定有没有矛盾" / "大纲有没有问题" | **novel-review** | 设计文件审核 |
 | "全书审读" / "整体看看" | **novel-complete-review** | 全书级审读 |
 | "修改设定" / "调整大纲" / "修复设定" | **novel-design** 修复模式 | 定向修复 |

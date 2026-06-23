@@ -135,7 +135,8 @@ project-status.md    # 项目全局状态看板（本 skill 维护）
 | "设计角色" / "人物设定" / "主角性格" | **novel-character** | 角色设计（可嵌入 novel-design P3）|
 | "写大纲" / "分章节" / "情节安排" | **novel-design** P4/P5 | 情节/章节规划 |
 | "写第 X 章" / "继续写" / "生成正文" / "生成第X章初稿" / "精修第 X 章" / "迭代修改" / "调整文风" / "润色" | **novel-chapter-write** | 正文章节的生成与迭代精修 |
-| "看看这一章写得怎样" / "审阅章节" | **novel-chapter-write-review** | 章节级审核 |
+| "审核第X章的设定/逻辑/互动/文学" | **novel-chapter-write-review** | 单章单 Pass 审核 |
+| "复验第X章" | **novel-chapter-write-review** | 基于已有 `review.md` 复验对应 Pass |
 | "设定有没有矛盾" / "大纲有没有问题" | **novel-review** | 设计文件审核 |
 | "全书审读" / "整体看看" / "结局怎么样" | **novel-complete-review** | 全书级审读 |
 | "修改世界观" / "调整大纲" / "修复设定" | **novel-design** 修复模式 | 定向修复 |

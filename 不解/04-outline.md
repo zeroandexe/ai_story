@@ -67,7 +67,7 @@ updated: "2026-07-15"
 | 章节 | 标题 | 细纲文件 |
 |------|------|---------|
 | 011 | 钱 | [ch-011](design-outline/ch-011.md) |
-| 012 | 休假 | [ch-012](design-outline/ch-012.md) |
+| 012 | 案子 | [ch-012](design-outline/ch-012.md) |
 | 013 | 地下 | [ch-013](design-outline/ch-013.md) |
 | 014 | 危险 | [ch-014](design-outline/ch-014.md) |
 | 015 | 没事 | [ch-015](design-outline/ch-015.md) |

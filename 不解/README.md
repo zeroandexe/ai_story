@@ -275,7 +275,7 @@ novel-master 启动 → novel-design 阶段 0~5 → novel-chapter-write 正文�
 ## 标点符号的修复
 ```
 删除tmp.log，本会话将使用新内容
-逐行分析 @chapters-story/ch-013.md 中的文字描写：
+逐行分析 @chapters-story/ch-014.md 中的文字描写：
 1、找到如下错误内容，并记录到tmp.log中：
     中文符号使用错误的地方。
     用词错误的地方。

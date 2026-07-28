@@ -200,7 +200,7 @@ novel-master 启动 → novel-design 阶段 0~5 → novel-chapter-write 正文�
 - **novel-fingerprint** 生成并维护指纹文件，其他 skill **只读不写**
 - **novel-character-memory** 按章节提取角色视角认知并维护记忆库，其他 skill **只读不写**
 
----
+--- 
 
 > 📌 **入口建议**：新用户先说"**小说工厂**，现在到哪了"，**novel-master** 会扫描项目状态并推荐下一步使用哪个 skill。
 

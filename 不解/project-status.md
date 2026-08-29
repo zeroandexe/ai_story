@@ -37,7 +37,7 @@ exploration_mode: inactive
 ## 当前待办
 - [ ] 审阅 `chapters-story/ch-012.md` 初稿
 - [ ] 根据反馈迭代修改第 12 章（如需）
-- [ ] 建议用 novel-character-memory 同步第 9-12 章角色记忆（陈建国、马警官等记忆目前滞后）
+- [ ] 建议用 novel-character-memory 同步第 9-12 章角色记忆（陈建国、马卫民等记忆目前滞后）
 - [ ] 继续撰写第 13 章《地下》
 
 ## 历史记录
